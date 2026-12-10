@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BASS Trade</title>
+<meta name="theme-color" content="#0b1020">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BASS Trade">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<style>
+  html,body{margin:0;height:100%;background:#0b1020;overflow:hidden}
+  #ld{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#94a3b8;font:14px system-ui,sans-serif}
+  #app{position:fixed;inset:0;width:100%;height:100%;border:0;background:transparent}
+</style>
+</head>
+<body>
+<div id="ld">Memuat BASS Trade...</div>
+<iframe id="app" title="BASS Trade" allow="clipboard-read; clipboard-write; fullscreen"></iframe>
+<script>
+  // GANTI dengan URL web app Anda (Deploy > Kelola deployment > URL aplikasi web, berakhiran /exec)
+  const SCRIPT_URL = "https://script.google.com/macros/s/GANTI_DENGAN_ID_DEPLOYMENT/exec";
+  const f = document.getElementById("app");
+  f.src = SCRIPT_URL;
+  f.addEventListener("load", () => { const l = document.getElementById("ld"); l && l.remove(); });
+  if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+</script>
+</body>
+</html>
