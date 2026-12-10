@@ -2,27 +2,31 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BASS Trade</title>
 <meta name="theme-color" content="#0b1020">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest?v=2">
+<!-- Ikon baru (?v=2 memaksa browser mengambil ulang, bukan memakai ikon lama dari cache) -->
+<link rel="icon" href="favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BASS Trade">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <style>
   html,body{margin:0;height:100%;background:#0b1020;overflow:hidden}
-  #ld{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#94a3b8;font:14px system-ui,sans-serif}
+  #ld{position:fixed;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;color:#94a3b8;font:14px system-ui,sans-serif}
+  #ld img{width:72px;height:72px}
   #app{position:fixed;inset:0;width:100%;height:100%;border:0;background:transparent}
 </style>
 </head>
 <body>
-<div id="ld">Memuat BASS Trade...</div>
+<div id="ld"><img src="icon-192.png?v=2" alt="">Memuat BASS Trade...</div>
 <iframe id="app" title="BASS Trade" allow="clipboard-read; clipboard-write; fullscreen"></iframe>
 <script>
-  // GANTI dengan URL web app Anda (Deploy > Kelola deployment > URL aplikasi web, berakhiran /exec)
+  // URL web app Anda (Terapkan > Kelola deployment > Salin URL aplikasi web, berakhiran /exec)
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbweWtiHVIb2hXBoOPSl2SsaFPvzd9hlGnkXkBSJpLFc6HlgQ5hx7QRisxqpvddLdI30Uw/exec";
   const f = document.getElementById("app");
   f.src = SCRIPT_URL;
